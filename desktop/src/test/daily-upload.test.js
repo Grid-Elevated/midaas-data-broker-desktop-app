@@ -5,8 +5,8 @@
  * file-server/files/. Authenticates against the real Cognito/dev API
  * and uploads each required data type.
  *
- * Uses test credentials for midaas-ci-test@midaas.ai (global_admin group).
- * Override with TEST_USERNAME / TEST_PASSWORD env vars if needed.
+ * Set TEST_USERNAME and TEST_PASSWORD to run these tests. Without them, the
+ * tests that need a sign-in are skipped.
  *
  * Run with:  npx vitest run src/test/daily-upload.test.js
  */
@@ -24,8 +24,8 @@ const COGNITO_URL = "https://cognito-idp.us-east-1.amazonaws.com/";
 const CLIENT_ID = "38er2dea2evgqfjrn4k3q4ehht";
 const FACILITY_ID = "global_admin";
 
-const TEST_USERNAME = process.env.TEST_USERNAME ?? "midaas-ci-test@midaas.ai";
-const TEST_PASSWORD = process.env.TEST_PASSWORD ?? "Midaas2026Test!";
+const TEST_USERNAME = process.env.TEST_USERNAME ?? "";
+const TEST_PASSWORD = process.env.TEST_PASSWORD ?? "";
 const HAS_CREDS = !!(TEST_USERNAME && TEST_PASSWORD);
 
 // Maps each required daily data type to the sample file and upload filename
